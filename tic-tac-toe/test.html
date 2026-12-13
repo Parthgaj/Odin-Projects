@@ -4,13 +4,245 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+        font-family: "Segoe UI", sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+      }
+
+      #scoreDisplay {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0;
+        padding: 14px 25px;
+
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 14px;
+
+        color: #f8fafc;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      #scoreDisplay span:first-child {
+        color: #a78bfa;
+      }
+
+      #scoreDisplay span:last-child {
+        color: #22d3ee;
+      }
+
+      #winMsg {
+        color: #a78bfa;
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        margin: 20px;
+      }
+
+      #game-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        grid-template-rows: repeat(3, 100px);
+        gap: 12px;
+        padding: 15px;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 18px;
+        width: fit-content;
+      }
+      .win-line {
+        position: absolute;
+        height: 5px !important;
+        background: #facc15;
+        border-radius: 10px;
+        z-index: 10;
+        pointer-events: none;
+        transform-origin: left center;
+
+        animation: draw 0.5s ease-out forwards;
+      }
+
+      @keyframes draw {
+        from {
+          scale: 0 1;
+        }
+        to {
+          scale: 1 1;
+        }
+      }
+
+      .cell {
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        font-size: 3rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+
+      .cell:hover {
+        background: #263449;
+      }
+
+      .cell.x {
+        color: #a78bfa;
+      }
+
+      .cell.o {
+        color: #22d3ee;
+      }
+
+      /* Winning message */
+      #winMsg {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #a78bfa;
+        min-height: 35px;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+        letter-spacing: 3px;
+        font-weight: 800;
+      }
+
+      h1 span {
+        color: #a78bfa;
+      }
+
+      #myform {
+        display: none;
+      }
+
+      /* Game board */
+      #game-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        gap: 12px;
+        padding: 15px;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 18px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Individual cells */
+      .cell {
+        height: 100px;
+        width: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        font-size: 3rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .cell:hover {
+        background: #263449;
+        border-color: #a78bfa;
+        transform: scale(1.04);
+      }
+
+      .cell.x {
+        color: #a78bfa;
+        text-shadow: 0 0 18px rgba(167, 139, 250, 0.5);
+      }
+
+      .cell.o {
+        color: #22d3ee;
+        text-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
+      }
+
+      /* Reset button */
+      #resetBtn {
+        padding: 12px 32px;
+        border: none;
+        border-radius: 10px;
+        background: #7c3aed;
+        color: white;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      #resetBtn:hover {
+        background: #8b5cf6;
+        transform: translateY(-2px);
+      }
+
+      /* Game message */
+      #winMsg {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #a78bfa;
+        min-height: 25px;
+      }
+
+      @media (max-width: 400px) {
+        #game-grid {
+          grid-template-columns: repeat(3, 85px);
+        }
+
+        .cell {
+          width: 85px;
+          height: 85px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <button onclick="reset()">reset</button>
-    <form action="submit" id="myform">
+    <h1>TIC <span>TAC</span> TOE</h1>
+
+    <form id="myform">
       <div id="container"></div>
     </form>
-    <div id="winMsg">You won!!!</div>
+    <div id="scoreDisplay">
+      <span>X : 0</span>
+      <span class="divider">|</span>
+      <span>O : 0</span>
+    </div>
+    <button onclick="resetScore()" id="resetBtn">↻</button>
+
+    <div id="winMsg"></div>
+
+    <button id="resetBtn" onclick="reset()">↻ Restart Game</button>
+
     <script src="test.js"></script>
   </body>
 </html>
