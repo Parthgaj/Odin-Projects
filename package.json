@@ -1,0 +1,21 @@
+{
+  "name": "idk",
+  "version": "1.2.3",
+  "description": "testExample",
+  "main": "clock.js",
+  "scripts": {
+    "test": "hello"
+  },
+  "repository": {
+    "type": "git",
+    "url": "?"
+  },
+  "keywords": [
+    "?"
+  ],
+  "author": "?",
+  "license": "ISC",
+  "devDependencies": {
+    "webpack-dev-server": "^5.2.7"
+  }
+}
