@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+    background-color: #13131f;
+    font-family: sans-serif;
+    padding: 30px;
+    color: #cdd6f4;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: #a6adc8;
+}
+
+input[type="text"] {
+    display: block;
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    width: 260px;
+    font-size: 14px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #89b4fa;
+}
+
+button {
+    background-color: #89b4fa;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-top: 4px;
+}
+
+button:hover {
+    background-color: #b4d0ff;
+}
+        #displayLib {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+}
+
+#displayLib div {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    border-radius: 10px;
+    padding: 16px 20px;
+    width: 220px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    margin: 15px
+}
+
+#displayLib p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+#displayLib hr {
+    display: none;
+}
+#newBookForm{
+    display: none;
+}
+    </style>
+</head>
+<body style="background-color: rgb(80, 80, 80); color: white;">
+
+    <form id="newBookForm">
+    <label for="bookName">Name:</label>
+    <input type="text" id="title">
+    <br>
+    <label for="bookName">Author:</label>
+    <input type="text" id="author">
+    <br>
+    <label for="bookName">haveRead:</label>
+    <input type="text" id="haveRead" placeholder="true/false (case Sensitive)">
+    
+    <button id="SubmitBtn">Add</button>
+</form>
+
+    <button onclick="displayForm()">Add new Book</button>
+    <button onclick="display()">show Library</button>
+
+    <div id="displayLib"></div>
+
+    <script src="index.js"></script>
+
+</body>
+</html>
