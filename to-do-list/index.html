@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>To-Do-List</h1>
+    <p>make it easy to keep track of ur daily tasks or projects</p>
+
+    <button onclick="showProjForm()">Add Project</button>
+    <button onclick="showProj()">Show Projects</button>
+
+    <form hidden id="addProjBtn">
+      <label for="title">Title:</label>
+      <input type="text" id="title" required placeholder="project name.." />
+      <label for="dueDate">Due date:</label>
+      <input type="date" id="dueDate" />
+
+      <textarea name="" id="desc" rows="2" cols="20" onfocus="this.select()">
+      add note
+      </textarea>
+      <button type="submit">add</button>
+    </form>
+
+    <div id="projContainer"></div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
