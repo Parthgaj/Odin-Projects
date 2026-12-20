@@ -4,7 +4,6 @@
 // u/i should have view all projects, view each projects sub task edit and view them, delete a todo
 //save the projects in localStorage
 
-let isTaskFormPresent = false;
 class Project {
   constructor(title, desc, dueDate, tasks = []) {
     this.title = title;
@@ -136,23 +135,20 @@ function showProj() {
         tasks.appendChild(toggleInput);
       });
     }
-
+    let taskForm = null;
     function addTaskForm() {
       const form = document.createElement("form");
       form.innerHTML = `
-      <input type="text" id="taskInput" placeholder="write here.." autofocus/>
+      <input type="text" id="taskInput" required placeholder="write here.." autofocus/>
       <label for="taskPriority">priority:</label>
       <input type="number" id="taskPriority" max="10" min="1" value="10" />
       <input type="checkbox" name="" id="isTaskDone" />
       <button type="submit">Add Task</button>
     `;
-      isTaskFormPresent = true;
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const text = form.querySelector("#taskInput").value;
         const taskPriority = form.querySelector("#taskPriority").value;
-
-        isTaskFormPresent = false;
 
         if (form.querySelector("#taskInput").value !== "") {
           value.tasks.push({
@@ -173,11 +169,15 @@ function showProj() {
         }
         console.log("After log and add");
       });
+      taskForm = form;
       tasks.appendChild(form);
     }
     //on clicking on add tasks give input:-
     taskHeading.addEventListener("click", function () {
-      if (!isTaskFormPresent) {
+      if (taskForm) {
+        taskForm.remove();
+        taskForm = null;
+      } else {
         addTaskForm();
       }
     });
@@ -200,20 +200,3 @@ function showProjForm() {
   const projContainer = document.querySelector("#projContainer");
   projContainer.innerHTML = "";
 }
-
-// class Tasks {
-//   constructor(title, desc, dueDate, prority, isDone, id) {
-//     this.title = title;
-//     this.desc = desc;
-//     this.dueDate = dueDate;
-//     this.prority = prority;
-//     this.isDone = isDone;
-//     this.id = id;
-//   }
-//   changeDone() {
-//     this.isDone = !this.isDone;
-//   }
-//   changePriority(value) {
-//     this.prority = value;
-//   }
-// }
