@@ -40,8 +40,64 @@ body > p {
   font-size: 1rem;
   margin-bottom: 35px;
 }
+.project-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 18px;
 
-/* BUTTONS */
+  background: #f5eeee;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  color: var(--primary);
+  transition: 0.2s ease;
+  min-width: 0;
+}
+
+.project-card:hover {
+  background: var(--blush);
+  border-color: var(--accent);
+}
+
+.project-card:hover {
+  border-color: #64748b;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary);
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+}
+.removeBtn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 22px;
+  padding: 0;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.removeBtn:hover {
+  background: #f2d6d6;
+  color: #b32636;
+} /* BUTTONS */
 
 button {
   font-family: inherit;

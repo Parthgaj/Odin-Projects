@@ -4,20 +4,31 @@
 // u/i should have view all projects, view each projects sub task edit and view them, delete a todo
 //save the projects in localStorage
 
+const STORAGE_KEY = "projects";
+
+function saveProjects() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+}
+
+function loadProjects() {
+  const data = localStorage.getItem(STORAGE_KEY);
+  return data ? JSON.parse(data) : null;
+}
+
 class Project {
-  constructor(title, desc, dueDate, tasks = []) {
+  constructor(title, desc, dueDate, tasks = [], id) {
     this.title = title;
     this.desc = desc;
     this.dueDate = dueDate;
     this.tasks = tasks;
+    this.id = id;
   }
   setTask(value) {
     this.tasks.push(value);
   }
 }
 const proj1 = new Project("myproj", "smtg smtg");
-
-const projects = [
+const defaultProjects = [
   {
     title: "Emergency Situation Alert System",
     desc: "Iot project which focuses on making a product that can alert the user before hand in case of emergency",
@@ -28,6 +39,7 @@ const projects = [
       { name: "get all the hardware", priority: 10 },
       { name: "integrate machine with software", priority: 10 },
     ],
+    id: 0,
   },
   {
     title: "Personal Finance Tracker",
@@ -42,6 +54,7 @@ const projects = [
       { name: "Implement local storage", priority: 9 },
       { name: "Test all application features", priority: 7 },
     ],
+    id: 1,
   },
   {
     title: "E-Commerce Website",
@@ -57,6 +70,7 @@ const projects = [
       { name: "Connect backend APIs", priority: 10 },
       { name: "Test checkout and ordering flow", priority: 9 },
     ],
+    id: 2,
   },
   {
     title: "Smart Home Automation System",
@@ -72,8 +86,11 @@ const projects = [
       { name: "Implement remote device control", priority: 9 },
       { name: "Test system connectivity and reliability", priority: 8 },
     ],
+    id: 3,
   },
 ];
+
+let projects = loadProjects() || defaultProjects;
 
 const addProjBtn = document.querySelector("#addProjBtn");
 addProjBtn.addEventListener("submit", addNewProj);
@@ -83,8 +100,9 @@ function addNewProj(event) {
   const title = document.querySelector("#title").value;
   const dueDate = document.querySelector("#dueDate").value;
   const desc = document.querySelector("#desc").value;
-  const proj = new Project(title, desc, dueDate, []);
+  const proj = new Project(title, desc, dueDate, [], crypto.randomUUID());
   projects.push(proj);
+  saveProjects();
   showProjForm(); //hide the new proj form
   showProj();
 }
@@ -95,8 +113,23 @@ function showProj() {
   projContainer.innerHTML = "";
 
   projects.forEach((value) => {
-    const title = document.createElement("h3");
-    title.textContent = value.title;
+    const title = document.createElement("div");
+    title.classList.add("project-card");
+    title.innerHTML = `<span class="project-title">${value.title}</span>
+  <button class="removeBtn" aria-label="Delete project">×</button>`;
+
+    const removeBtn = title.querySelector(".removeBtn");
+    // removeBtn.textContent = "X";
+    removeBtn.addEventListener("click", function (event) {
+      console.log(value.id);
+      const getId = projects.findIndex((p) => p.id === value.id);
+      if (getId !== -1) {
+        projects.splice(getId, 1);
+        saveProjects();
+        showProj();
+      }
+    });
+
     const desc = document.createElement("p");
     desc.textContent = value.desc;
 
@@ -186,6 +219,7 @@ function showProj() {
 
     innerCont.className = "proj-cards";
     innerCont.appendChild(title);
+    innerCont.appendChild(removeBtn);
     innerCont.appendChild(desc);
     innerCont.appendChild(dateDisplay);
     innerCont.appendChild(taskHeading);
