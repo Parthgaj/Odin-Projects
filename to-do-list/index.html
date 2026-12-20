@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
-    <title>Document</title>
+    <title>Taskora | Your Personal Planner</title>
   </head>
   <body>
     <h1>To-Do-List</h1>
@@ -18,10 +18,14 @@
       <input type="text" id="title" required placeholder="project name.." />
       <label for="dueDate">Due date:</label>
       <input type="date" id="dueDate" />
-
-      <textarea name="" id="desc" rows="2" cols="20" onfocus="this.select()">
-      add note
-      </textarea>
+      <textarea
+        name=""
+        id="desc"
+        rows="2"
+        cols="20"
+        onfocus="this.select()"
+        placeholder="write a note.."
+      ></textarea>
       <button type="submit">add</button>
     </form>
 
